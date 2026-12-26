@@ -140,6 +140,7 @@ const allJsonLd = (includeOrganization
     {allJsonLd.map((schema) => (
       <script type="application/ld+json" set:html={JSON.stringify(schema)} />
     ))}
+    <script is:inline defer src="/rc51-line.js" data-site="khonkaen" data-page={Astro.url.pathname}></script>
   </head>
   <body>
     {gtmId && (
@@ -170,7 +171,7 @@ const allJsonLd = (includeOrganization
       };
       document.addEventListener('click', (event) => {
         const target = event.target instanceof Element ? event.target.closest('a') : null;
-        if (!target) return;
+        if (!target || window.rc51IsLine?.(target)) return;
 
         const href = target.getAttribute('href') || '';
         const explicitEvent = target.getAttribute('data-track-event');
