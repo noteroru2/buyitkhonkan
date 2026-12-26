@@ -20,7 +20,7 @@ BLOBS = {'src/data/sellerReading.js': '21f823f4816a2d68851a38dffc975be6b78c3cb8'
  'package.json': '8b12421a7a3cb7160d67f73977811d7fef8e1ebf',
  'src/data/categories.js': '56bdb19ff049a21dc704a267266de82c50a96dc5',
  'src/data/k1SeoOverrides.js': '7b1f8f60662154e708610bcd8e634b45acc71c9b',
- 'src/layouts/Base.astro': '2dc9f7e1d42a640f24ecc180e1c8194cfb9982af',
+ 'src/layouts/Base.astro': '660ef5cfc2ac918a8b5c693edac38e6a285a3dd4',
  'src/pages/[slug].astro': '224374fb489beb74aa1c7b1f3a05cd0518e1ad0d'}
 
 
