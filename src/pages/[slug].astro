@@ -1,4 +1,5 @@
 ---
+import { sellerReading } from '../data/sellerReading.js';
 import SellerGuide from '../components/SellerGuide.astro';
 import Base from '../layouts/Base.astro';
 import Ticker from '../components/Ticker.astro';
@@ -74,6 +75,7 @@ const detailCategories = (brand?.categories || condition?.applies || localPage?.
   .filter(Boolean);
 
 const categoryPath = cat ? `/${cat.path || cat.slug}/` : '';
+const reading = sellerReading.get(categoryPath);
 const productImage = cat ? PRODUCT_IMAGES[cat.slug] : null;
 const primaryCategory = detailPrimary || detailCategories[0] || null;
 const visibleBreadcrumbItems = architecturePage
@@ -372,7 +374,7 @@ const discoveryGroups = architecturePage
   ) : architecturePage ? (
     <ArchitectureSkeleton page={architecturePage} />
   ) : cat ? (
-    <main id="main-content" class="article">
+    <main id="main-content" class="article" data-seller-tips={reading ? "yes" : undefined}>
     <section class="cat-hero money-hero">
       <div class="container">
         <Breadcrumbs items={visibleBreadcrumbItems} />
@@ -438,6 +440,14 @@ const discoveryGroups = architecturePage
               <div class="seller-prep__item"><span aria-hidden="true">{index + 1}</span><p>{item}</p></div>
             ))}
           </div>
+        </section>
+      )}
+
+      {reading && (
+        <section class="seller-reading" aria-labelledby="seller-question">
+          <h2 id="seller-question">{reading.question}</h2>
+          <p>{reading.tip}</p>
+          <div>{reading.links.map(({ href, label }) => <a href={href}>{label}</a>)}</div>
         </section>
       )}
 
@@ -719,6 +729,13 @@ const discoveryGroups = architecturePage
 </Base>
 
 <style>
+  .article[data-seller-tips] .btn--line { background: #006740; color: white; }
+  .seller-reading { margin-block: 2rem; padding: clamp(1rem, 3vw, 1.6rem); background: #f1f5ff; border-radius: 16px; color: #172033; }
+  .seller-reading h2 { margin-top: 0; font-size: 1.25rem; line-height: 1.5; }
+  .seller-reading div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+  .seller-reading a { display: inline-flex; align-items: center; min-height: 46px; color: #18389c; text-decoration: underline; text-underline-offset: .25em; overflow-wrap: anywhere; }
+  .seller-reading a:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+
   .cat-hero { padding-block: 48px; }
   .cat-hero h1 {
     overflow-wrap: anywhere;
