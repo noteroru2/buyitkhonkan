@@ -11,14 +11,16 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlsplit
 
+# Original SEO baseline. RC44 updates the reviewed seller guide and template pins.
 BASE = '9f61c8845328ae4f3b3b07b64749ac9069c86966'
 PAGE = 'https://รับซื้อไอทีขอนแก่น.com/รับซื้อมือถือ-ขอนแก่น/'
 SEO = 'src/layouts/Base.astro'
-BLOBS = {'package.json': '8b12421a7a3cb7160d67f73977811d7fef8e1ebf',
+BLOBS = {'src/components/SellerGuide.astro': 'f97c39796069c74d0b8ab151f4dd8696b7c92861',
+ 'package.json': '8b12421a7a3cb7160d67f73977811d7fef8e1ebf',
  'src/data/categories.js': '56bdb19ff049a21dc704a267266de82c50a96dc5',
  'src/data/k1SeoOverrides.js': '60761a47c280c36be70c7b5320806aa4927f7b6b',
  'src/layouts/Base.astro': '2dc9f7e1d42a640f24ecc180e1c8194cfb9982af',
- 'src/pages/[slug].astro': '1be986cc145f128e36f65831033480b86e7240fc'}
+ 'src/pages/[slug].astro': 'df54baf5c768bf9b80de14005b20f942b66dd010'}
 
 
 def require(ok, reason):
