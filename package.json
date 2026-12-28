@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/rc62-preview.mjs",
+    "build": "astro build && node scripts/rc62-preview.mjs && node scripts/rc92-preview.mjs",
     "preview": "astro preview",
     "audit:metadata": "node docs/audits/metadata-audit.js",
     "audit:batch12": "node scripts/audits/batch-12-audit.mjs",
