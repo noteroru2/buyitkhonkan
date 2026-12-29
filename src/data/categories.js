@@ -47,7 +47,7 @@ export const CATEGORIES = [
     icon: '📱',
     name: 'มือถือ & แท็บเล็ต',
     kw: 'รับซื้อมือถือ',
-    title: 'รับซื้อมือถือ ขอนแก่น iPhone iPad Samsung จ่ายสดหน้างาน | WINNER IT',
+    title: 'รับซื้อมือถือ Android ขอนแก่น ส่งรูปเช็กราคาก่อนนัด | WINNER IT',
     desc: 'รับซื้อมือถือมือสอง ขอนแก่น ทั้ง iPhone Samsung Xiaomi OPPO vivo และ Android รุ่นต่าง ๆ ส่งรุ่น ความจุ รูปสภาพ แบตเตอรี่และตำหนิทาง LINE @buyhub เพื่อประเมินเบื้องต้นฟรี',
     h1: 'รับซื้อมือถือ ขอนแก่น iPhone iPad ทุกรุ่น จ่ายสดหน้างาน',
     short: 'iPhone, iPad, Samsung, Android ทุกรุ่น',
